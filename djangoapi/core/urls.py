@@ -7,6 +7,7 @@ router = routers.DefaultRouter()
 
 urlpatterns = [
     path("hello_world/", views.HelloWord.as_view(),name="hello_world"),
+    path('lugares/', views.hola_geoportal),
     path('', include(router.urls)),
     path('not_loggedin/', views.notLoggedIn, name="not_loggedin"),
     path('login/', views.LoginView.as_view(),name="core_login"),

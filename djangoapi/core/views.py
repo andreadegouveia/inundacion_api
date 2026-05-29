@@ -67,3 +67,41 @@ class IsLoggedIn(View):
             return JsonResponse({"ok":True,"message": "You are authenticated", "data":[{'username':request.user.username}]}, status=200)
         else:
             return JsonResponse({"ok":False,"message": "You are not authenticated", "data":[]}, status=400)
+
+from django.http import JsonResponse
+
+import psycopg
+
+def hola_geoportal(request):
+
+    conn = psycopg.connect(
+        dbname="desweb",
+        user="postgres",
+        password="postgres",
+        host="postgis",
+        port="5432"
+    )
+
+    cur = conn.cursor()
+
+    cur.execute("""
+        SELECT
+            nombre,
+            ST_AsGeoJSON(geom)
+        FROM prueba.lugares;
+    """)
+
+    resultados = cur.fetchall()
+
+    datos = []
+
+    for fila in resultados:
+        datos.append({
+            "nombre": fila[0],
+            "geom": fila[1]
+        })
+
+    cur.close()
+    conn.close()
+
+    return JsonResponse(datos, safe=False)

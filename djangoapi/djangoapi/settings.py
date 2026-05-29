@@ -17,7 +17,7 @@ from datetime import timedelta
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 DJANGO_SUPERUSER_USERNAME=(os.getenv('DJANGO_SUPERUSER_USERNAME'))
 BASE_DIR = Path(__file__).resolve().parent.parent
-EPSG_FOR_GEOMETRIES=int(os.getenv('EPSG_FOR_GEOMETRIES',4326))
+EPSG_FOR_GEOMETRIES=int(os.getenv('EPSG_FOR_GEOMETRIES',25830))
 ST_SNAP_PRECISION=float(os.getenv('ST_SNAP_PRECISION',0.0001))
 MAX_NUMBER_OF_RETRIEVED_ROWS=int(os.getenv('MAX_NUMBER_OF_RETRIEVED_ROWS',1000))
 DJANGO_KNOX_AUTOMATICALLY_REMOVE_TOKENS=os.getenv("DJANGO_KNOX_AUTOMATICALLY_REMOVE_TOKENS", "True").lower() in ('true', '1', 't')
@@ -89,7 +89,8 @@ INSTALLED_APPS = [
     'codelist',
     'buildings',
     'flowers',
-    'accidentes'
+    'accidentes',
+    'inundaciones',
 ]
 
 MIDDLEWARE = [
@@ -196,10 +197,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 #Archivos estáticos para el sitio de administración de Django
-#1. Dónde se crean con el comando python manage.py collectstatic
-STATIC_ROOT= os.getenv('STATIC_ROOT','static_root')
-#2. Dónde se encuentran en la web
-STATIC_URL = os.getenv('STATIC_URL','static')   
+STATIC_URL = '/static/'
+STATIC_ROOT=BASE_DIR / 'staticfiles'
+  
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
@@ -230,7 +230,7 @@ REST_FRAMEWORK = {
 REST_KNOX = {
     #'USER_SERIALIZER':'accounts.serializers.UserSerializer',
     'TOKEN_TTL': timedelta(days=int(os.getenv("DJANGO_SESSION_EXPIRY_DAYS", 1))),
-    'TOKEN_LIMIT_PER_USER':int(os.getenv("TOKEN_LIMIT_PER_USER")),
+    'TOKEN_LIMIT_PER_USER': int(os.getenv("TOKEN_LIMIT_PER_USER", 1000)),
 }
 
 #Email

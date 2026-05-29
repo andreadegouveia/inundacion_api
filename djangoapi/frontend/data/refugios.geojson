@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Hospital Universitari i Politècnic La Fe",
+        "tipo": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.3755, 39.4440]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Hospital Clínico Universitario de Valencia",
+        "tipo": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.3637, 39.4844]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Hospital General de Valencia",
+        "tipo": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.3961, 39.4702]
+      }
+    }
+  ]
+}
